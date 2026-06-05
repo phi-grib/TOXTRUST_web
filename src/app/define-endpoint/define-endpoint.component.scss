@@ -1,8 +1,13 @@
+:host {
+  display: block;
+}
+
 .example-form {
   margin-top: 5px;
-  max-height: 55vh;
+  height: 50vh;
   overflow-y: auto;
   padding-right: 8px;
+  box-sizing: border-box;
 }
   
   .example-full-width {
