@@ -43,6 +43,13 @@ ngOnInit(): void {
 }
 
   onSubmit(form: any) {
+    if (form.value.name === this.endpoint.name) {
+        this.toastr.error(
+            'The evidence name cannot be the same as the endpoint name.',
+            'Error'
+        );
+        return;
+    }
     this.data['result'] = {outcome:[],proba:'',value:[]}
     this.data['reliability'] = {metric:[],value: []}
     this.data['name'] = form.value.name

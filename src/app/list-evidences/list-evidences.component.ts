@@ -6,13 +6,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AddEvidenceComponent } from '../add-evidence/add-evidence.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import {
-  MatDialog,
-} from '@angular/material/dialog';
+import { MatDialog} from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ResultevidenceComponent } from '../resultevidence/resultevidence.component';
 import { ToastrService } from 'ngx-toastr';
 import { CapitalizePipe } from '../capitalize.pipe';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-list-evidences',
   standalone: true,
@@ -30,27 +29,40 @@ export class ListEvidencesComponent implements OnInit {
   dataSource = new MatTableDataSource<string>();
   listEvidences: any[] = [];
   listCombineEvidences: any[] = [];
+  private evidenceRequest?: Subscription;
   ngOnInit(): void {
+    this.flaskService.evidences$.subscribe(result => {
+      if (result.endpointName === this.endpoint.name) {
+
+        this.evidenceRequest?.unsubscribe();
+
+        this.listEvidences = Object.values(result.data);
+        this.dataSource.data = this.listEvidences;
+
+      }
+    });
+
     this.getEvidences();
+
     this.flaskService.updateEvidenceList$.subscribe(result => {
       this.getEvidences();
     })
   }
+
   getEvidences() {
-    this.listEvidences = [];
-    this.flaskService.getEvidences(this.endpoint.name).subscribe((result: any) => {
+    this.evidenceRequest?.unsubscribe();
+
+    this.evidenceRequest = this.flaskService.getEvidences(this.endpoint.name).subscribe((result: any) => {
       if (result['success']) {
-        console.log("list evidences:")
-        console.log(result['data'])
-        Object.keys(result['data']).forEach(key => {
-          const evidence = result['data'][key];
-          this.listEvidences.push(evidence);
-        });
+
+        this.listEvidences = Object.values(result['data']);
         this.dataSource.data = this.listEvidences;
+
       } else {
         console.log("Failed");
       }
-    })
+    });
+
     this.flaskService.refreshEndpointData();
   }
 
@@ -74,6 +86,9 @@ export class ListEvidencesComponent implements OnInit {
       console.log(result)
       if (result['success']) {
         this.getEvidences();
+        this.listCombineEvidences = this.listCombineEvidences.filter(
+          item => item !== evidence.name
+        );
         this.toastr.success(result['data'], '');
       } else {
         this.toastr.error(result['data'], '');
@@ -120,7 +135,10 @@ export class ListEvidencesComponent implements OnInit {
   includeEvidence(event: any, row: any) {
     console.log(event.checked)
     if (event.checked) {
-      this.listCombineEvidences.push(this.listEvidences[row].name)
+      const name = this.listEvidences[row].name;
+      if (!this.listCombineEvidences.includes(name)) {
+        this.listCombineEvidences.push(name);
+      }
     } else {
       this.listCombineEvidences = this.listCombineEvidences.filter(
         (evidence) => evidence !== this.listEvidences[row].name

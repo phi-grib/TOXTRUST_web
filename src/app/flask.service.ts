@@ -3,6 +3,8 @@ import { environment } from "../environments/environment";
 import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Endpoint } from './globals';
+import { ReplaySubject, forkJoin } from 'rxjs';
+import { tap, map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -72,6 +74,10 @@ export class FlaskService {
     const url: string = environment.baseUrl + "delete_evidence/" +endpoint_name+"/"+evidence_name
     return this.http.delete(url);
   }
+  deleteCombinationAndEvidence(endpoint_name:string){
+    const url: string = environment.baseUrl + "delete_combination_and_evidence/" +endpoint_name
+    return this.http.delete(url);
+  }
   deleteCombination(){
     const url: string = environment.baseUrl + "delete_combination/" +this.endpoint.name
     return this.http.delete(url);
@@ -130,6 +136,42 @@ export class FlaskService {
   getDataErroPlot(evidence_name:string){
     const url: string = environment.baseUrl + "data_error_plot/"+this.endpoint.name +"/"+evidence_name;
     return this.http.get(url)
+  }
+  private evidencesSubject = new ReplaySubject<any>(1);
+  evidences$ = this.evidencesSubject.asObservable();
+
+  reloadEvidences(endpointName: string) {
+    return this.getEvidences(endpointName).pipe(
+      tap((result: any) => {
+        if (result.success) {
+          this.evidencesSubject.next({
+            endpointName: endpointName,
+            data: result.data
+          });
+        }
+      })
+    );
+  }
+  private plotDataSubject = new ReplaySubject<any>(1);
+  plotData$ = this.plotDataSubject.asObservable();
+
+  reloadCombinationPlot(endpointName: string) {
+    return forkJoin({
+      endpointResult: this.getEndpoint(endpointName),
+      graphResult: this.getDataCombinationGraph()
+    }).pipe(
+      tap((result: any) => {
+        this.plotDataSubject.next({
+          endpointName: endpointName,
+          endpointResult: result.endpointResult,
+          graphResult: result.graphResult
+        });
+      }),
+      map((result: any) => ({
+        success: result.endpointResult.success,
+        message: result.endpointResult.message
+      }))
+    );
   }
 
 }

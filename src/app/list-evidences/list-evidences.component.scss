@@ -32,3 +32,26 @@
   width: 100%;
   overflow-x: auto;
 }
+
+.decision-button {
+  width: 104px;
+}
+
+.combine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.combine-container button {
+  margin-bottom: 12px;
+}
+.title {
+  font-size: 20px ;
+}
+.text-container {
+  font-size: 13.5px ;
+ font-family: Verdana, Geneva, Tahoma, sans-serif;
+ padding-top: 5px;
+}

@@ -18,13 +18,12 @@
   </mat-form-field>
 
   <mat-radio-group matInput  name="confidentiality"  [(ngModel)]="endpoint.confidentiality" class="example-full-width radio-buttons" aria-label="Select an option">
-    <label id="example-radio-group-label">Project permissions</label>
+    <label id="example-radio-group-label">Intended use</label>
     <!-- <label for="">Confidentiality status</label> -->
     <div class="container-options">
-      <mat-radio-button value="public">Public</mat-radio-button>
-      <mat-radio-button value="in house">In house</mat-radio-button>
-      <mat-radio-button value="confidential">Confidential</mat-radio-button>
-
+      <mat-radio-button value="Early screening">Early screening</mat-radio-button>
+      <mat-radio-button value="Safety assessment">Safety assessment</mat-radio-button>
+      <mat-radio-button value="Regulatory reporting">Regulatory reporting</mat-radio-button>
     </div>
   </mat-radio-group> 
 <!-- 

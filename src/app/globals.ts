@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 
-@Injectable()
+@Injectable({
+    providedIn: 'root'
+})
 export class Endpoint {
     name: string = "";
     id: string  = "";
@@ -36,6 +38,8 @@ export class Endpoint {
         this.decisions = undefined;
         this.probabilities = undefined;
         this.options = undefined;
+        this.name = "";
+        
     }
 }
 

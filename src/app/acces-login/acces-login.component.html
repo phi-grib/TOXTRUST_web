@@ -1,0 +1,91 @@
+
+<div class="access-overlay">
+  <div class="access-card" role="dialog"
+       aria-modal="true" aria-labelledby="access-title">
+
+    <div class="lock-circle">
+      <svg width="24" height="24" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="12" rx="2"/>
+        <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+        <path d="M12 15v3"/>
+      </svg>
+    </div>
+
+    <h2 id="access-title">Welcome to TOXTRUST</h2>
+
+    <p class="subtitle">
+      Please enter the access password to continue.
+    </p>
+
+    <div class="disclaimer">
+      <div class="disclaimer-title">
+        <svg width="17" height="17" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M10.3 3.9 2.4 18a2 2 0 0 0
+                   1.7 3h15.8a2 2 0 0 0 1.7-3L13.7
+                   3.9a2 2 0 0 0-3.4 0Z"/>
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <strong>Disclaimer</strong>
+      </div>
+
+      <p>
+        This application is currently in the testing phase
+        and is accessible to multiple users. Please do not
+        enter any confidential or sensitive information.
+      </p>
+    </div>
+
+    <form (ngSubmit)="validatePassword()">
+
+      <label for="access-password">Access password</label>
+
+      <div class="password-container" [class.invalid]="error">
+
+        <input
+          id="access-password"
+          name="password"
+          [type]="showPassword ? 'text' : 'password'"
+          [(ngModel)]="password"
+          (ngModelChange)="error = false"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="error"
+        />
+
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="togglePassword()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+          <svg width="20" height="20" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7
+                     -3.6 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path *ngIf="!showPassword" d="M3 3l18 18"/>
+          </svg>
+
+        </button>
+      </div>
+
+      <p class="error-message" *ngIf="error" role="alert">
+        Incorrect password. Please try again.
+      </p>
+
+      <button type="submit" class="access-button">
+        Access application
+      </button>
+
+    </form>
+  </div>
+</div>

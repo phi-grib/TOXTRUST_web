@@ -84,6 +84,7 @@
           placeholder="0-1"
           min="0"
           max="1"
+          step="0.1"
           ngModel
           type="number"
           name="negative_value"
@@ -106,6 +107,7 @@
           type="number"
           min="0"
           max="1"
+          step="0.1"
           [disabled]="!form.value.negative"
           name="reliability_score_negative"
           ngModel
@@ -135,6 +137,7 @@
           placeholder="0-1"
           min="0"
           max="1"
+          step="0.1"
           class="small-field"
           type="number"
           ngModel
@@ -158,6 +161,7 @@
           [disabled]="!form.value.positive"
           min="0"
           max="1"
+          step="0.1"
           name="reliability_score_positive"
           type="number"
           ngModel

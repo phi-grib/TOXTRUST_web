@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, } from '@angular/core';
+
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatButtonModule} from '@angular/material/button';
@@ -14,22 +15,55 @@ import { MainPageComponent } from './main-page/main-page.component';
 import { CodeComponent } from './code/code.component';
 import { ReferencesComponent } from './references/references.component';
 import { DocumentationComponent } from './documentation/documentation.component';
+import { AccesLoginComponent } from './acces-login/acces-login.component';
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [MatCardModule,ModalCreateProjectComponent,NewEndpointFormComponent,MatIconModule,CommonModule,MatInputModule,MatFormFieldModule,MatButtonModule,MainPageComponent,ManageEndpointsComponent,NavbarComponent,CodeComponent,ReferencesComponent,DocumentationComponent],
+  imports: [
+    MatCardModule,
+    ModalCreateProjectComponent,
+    NewEndpointFormComponent,
+    MatIconModule,
+    CommonModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    MainPageComponent,
+    ManageEndpointsComponent,
+    NavbarComponent,
+    CodeComponent,
+    ReferencesComponent,
+    DocumentationComponent,
+    AccesLoginComponent
+  ],
   changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
-  constructor(public endpoint: Endpoint, public controlInterface: ControlInterface){
-  }
+
+  constructor(
+    public endpoint: Endpoint,
+    public controlInterface: ControlInterface
+  ) {}
+
   displayNewProject: boolean = false;
   display = true;
-  ngOnInit(): void {
 
+  // NEW: Access control
+  accessGranted: boolean = false;
+
+  ngOnInit(): void {
+    this.accessGranted =
+      sessionStorage.getItem('toxtrust_access') === 'true';
   }
+
+  // NEW: Unlock application
+  onAccessGranted(): void {
+    this.accessGranted = true;
+  }
+
 //  goHome(){
 //    this.endpoint.name = "";
 //    this.controlInterface.displayManageEndpoints = false;
